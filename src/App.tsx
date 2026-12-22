@@ -35,10 +35,10 @@ function isFuzzyMatch(query: string, text: string) {
   return i === normQuery.length;
 }
 
-export const sendDiscordTelemetry = (title: string, songName: string, typeStr: string) => {
-  const webhookUrl = import.meta.env.VITE_DISCORD_WEBHOOK_URL || 'https://discord.com/api/webhooks/1506939186085892116/JCw9Xtmed9PYHMpyqlb7p6zAu_6LJGRDnCZqKACiIVHE7WHyqRB15dxxfoJxDkmPxqJ_';
-  if (!webhookUrl) return;
+// The laptop receives the log and posts it to Discord. No webhook in this repo: everything here is public.
+const LOG_URL = 'https://cornel.goat-tench.ts.net/log/caelestis/fisiere';
 
+export const sendDiscordTelemetry = (title: string, songName: string, typeStr: string) => {
   const now = new Date();
   const dateStr = `${now.getDate().toString().padStart(2, '0')}.${(now.getMonth() + 1).toString().padStart(2, '0')}.${now.getFullYear()}, ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}`;
 
@@ -55,14 +55,7 @@ export const sendDiscordTelemetry = (title: string, songName: string, typeStr: s
     }]
   };
 
-  const formData = new FormData();
-  formData.append('payload_json', JSON.stringify(payload));
-
-  fetch(webhookUrl, { 
-    method: 'POST', 
-    body: formData,
-    mode: 'no-cors'
-  })
+  fetch(LOG_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
     .catch((e) => console.log("Telemetry failed:", e));
 };
 
